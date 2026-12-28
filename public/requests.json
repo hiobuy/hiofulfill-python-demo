@@ -1,0 +1,93 @@
+{
+  "preview": {
+    "channel": "1688",
+    "resolve_sku_id": "4829152353072",
+    "lines": [
+      {
+        "offer_id": "670291644950",
+        "quantity": 2
+      }
+    ]
+  },
+  "standard": {
+    "payment_mode": "manual",
+    "channel": "1688",
+    "external_order_id": "DEMO-10001",
+    "domestic_shipping_fee": 800,
+    "lines": [
+      {
+        "offer_id": "670291644950",
+        "spec_id": "63114b38aa43cf4dc90dfbbb3dbe5c38",
+        "title": "Tulip T-shirt",
+        "spec_title": "Tulip, XXL",
+        "quantity": 2,
+        "unit_price": 4500
+      }
+    ]
+  },
+  "manual": {
+    "payment_mode": "manual",
+    "channel": "manual",
+    "external_order_id": "DEMO-10002",
+    "source_platform": "jd",
+    "seller_name": "Demo Store",
+    "currency": "CNY",
+    "monetary_unit": "CNY_minor",
+    "domestic_shipping_fee": 800,
+    "items": [
+      {
+        "item_ref": "I001",
+        "product_url": "https://item.jd.com/10001.html",
+        "product_name": "Cotton hoodie",
+        "specification": "Black L",
+        "quantity": 2,
+        "unit_price": 4500
+      }
+    ]
+  },
+  "erp": {
+    "payment_mode": "manual",
+    "externalOrderNo": "DEMO-10003",
+    "platform": "1688",
+    "items": [
+      {
+        "skuCode": "HOODIE-BLK-L",
+        "title": "Cotton hoodie",
+        "spec": "Black L",
+        "qty": 2,
+        "unitPriceCents": 4500
+      }
+    ]
+  },
+  "pay": {
+    "order_id": "PO2612220001",
+    "pay_amount": 10250
+  },
+  "detail": {
+    "order_id": "PO2612220001"
+  },
+  "list": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "get": {
+    "orderRef": "DEMO-10001"
+  },
+  "cancel": {
+    "order_id": "PO2612220001",
+    "cancel_reason": "buyer_request"
+  },
+  "logistics": {
+    "order_id": "PO2612220001"
+  },
+  "webhook": {
+    "id": "WHK_10001",
+    "event": "order.purchased",
+    "timestamp": "2026-12-22T08:30:00.000Z",
+    "data": {
+      "orderId": "PO2612220001",
+      "clientOrderNo": "DEMO-10001",
+      "status": "pending_shipment"
+    }
+  }
+}

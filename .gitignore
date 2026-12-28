@@ -1,0 +1,13 @@
+config.php
+config_local.py
+.env*
+var/
+__pycache__/
+*.py[cod]
+.venv/
+vendor/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log

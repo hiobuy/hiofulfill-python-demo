@@ -1,0 +1,73 @@
+@import "tailwindcss" source(none);
+@source "./public/index.html";
+:root{--pink:#c90b58;--line:#e4e6ed;--muted:#697385}
+[x-cloak]{display:none!important}
+body{font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7fa;color:#191e30}
+aside{position:fixed;inset:0 auto 0 0;width:212px;background:white;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
+.brand{font:bold 17px Arial;letter-spacing:-.6px;padding:0 24px;height:70px;flex:none}
+.nav{padding:0 14px;flex:1}
+.nav button,.docs{display:flex;align-items:center;padding:9px 14px;gap:12px;color:#4f586e;width:100%;border-radius:8px;margin-bottom:3px}
+.docs{padding:20px 28px;border-top:1px solid var(--line)}
+.nav button:hover,.entry:hover{background:#f7f7fb}
+.nav .active,.nav .active:hover{background:#ffedf4;color:var(--pink);font-weight:600}
+.nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+main{margin-left:212px}
+header{height:70px;background:white;border-bottom:1px solid var(--line);padding:0 4%}
+section{width:92%;max-width:1320px;margin:30px auto}
+h1{font-size:26px;font-weight:700;margin-bottom:3px}
+h2{font-size:15px;font-weight:600}
+h3{margin:23px 14px 10px;font-size:12px;color:var(--muted)}
+.muted,small{color:var(--muted);font-size:13px}
+small{font:12px monospace;margin-left:6px}
+button{cursor:pointer;font-weight:500;transition:color .15s,background .15s}
+button:disabled{opacity:.55;cursor:wait}
+button:hover,.link,.docs:hover{color:var(--pink)}
+.badge,.method{font-size:12px;font-weight:600;border-radius:6px;background:#e4f8ef;color:#087b56;padding:4px 9px;white-space:nowrap}
+.red,.warning{background:#fff1e8;color:#b83d10}
+.warning{padding:12px;border-radius:8px;margin-top:16px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;margin-top:24px}
+article,dialog{border-radius:14px;border:1px solid var(--line);background:white;overflow:hidden;box-shadow:0 3px 8px #1f263004}
+.formCard,.inspector{display:flex;flex-direction:column;min-height:466px}
+.bar{padding:0 20px;min-height:58px;border-bottom:1px solid var(--line);font-size:13px}
+code{overflow-wrap:anywhere}
+input,textarea{display:block;width:100%;padding:10px 12px;margin-top:6px;border:1px solid #dce0e9;border-radius:7px;background:#fdfdfe;font:14px/1.5 monospace}
+input:focus,textarea:focus{outline:2px solid #f7c2d9;border-color:var(--pink)}
+textarea{height:260px;resize:vertical}
+.primary,.outlineBtn{border:1px solid var(--line);border-radius:8px;background:white;padding:10px 16px;white-space:nowrap}
+.primary{background:var(--pink);color:white;font-weight:600;border-color:transparent}
+.primary:hover{background:#ad084a;color:white}
+.hint{font-size:12px;color:#616b7e}
+.inspector{background:#171b2a;color:#b3bbd4;border:0}
+.inspector .bar{border-color:#323747}
+.inspector button:hover,.selected{color:white}
+.selected{box-shadow:0 2px #ff589e;height:56px;font-weight:600}
+pre{padding:22px;flex:1 1 0;height:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d2e4ff;font:13px/1.85 Consolas,monospace;tab-size:2}
+.foot{border-top:1px solid #323747;padding:12px 20px;font-size:12px}
+.summary,.logs{margin-top:20px}
+.summary{padding:18px 20px;border-left:4px solid var(--pink)}
+.entry{display:grid;grid-template-columns:78px 1fr 42px 60px;gap:12px;text-align:left;padding:13px 20px;width:100%;font-size:13px;border-bottom:1px solid var(--line)}
+.entry b{color:#07815a}
+.entry .bad{color:#c53525}
+dialog{margin:auto;width:min(90%,420px);padding:24px}
+dialog p{margin:18px 0}
+dialog::backdrop{background:#181d3180}
+@media(max-width:1050px){
+aside{position:static;width:100%;flex-direction:row;align-items:center;padding-right:12px}
+.brand{height:58px;padding:0 14px}
+.nav,.nav>div{display:flex;white-space:nowrap}
+.nav h3,.docs{display:none}
+.nav button{margin:0}
+main{margin:0}
+header{height:56px}
+}
+@media(max-width:800px){
+.columns{grid-template-columns:100%}
+.inspector{height:420px;min-height:0}
+.formCard{min-height:0}
+.entry{grid-template-columns:1fr 34px 55px}
+.entry span:first-child,header .muted{display:none}
+.bar{padding:0 14px}
+section{margin:18px auto}
+h1{font-size:22px}
+.outlineBtn{padding:9px}
+}
