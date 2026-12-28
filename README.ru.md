@@ -1,6 +1,6 @@
 # HIOFULFILL Open API — демопроект на Python
 
-[中文](README.md) · [English](README.en.md) · **Русский**
+[English](README.md) · [中文](README.zh.md) · **Русский**
 
 В репозитории есть [SDK для Python](sdk/), [примеры для командной строки](examples/) и веб-приложение, которое работает без подключения к интернету. SDK поддерживает аутентификацию по токену Bearer и подписи HMAC-SHA256.
 
