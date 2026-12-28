@@ -20,7 +20,7 @@ Open [http://127.0.0.1:8081/?lang=en](http://127.0.0.1:8081/?lang=en). Keep the 
 
 ### Try an order
 
-Use the language menu at the top to switch between Chinese, English, and Russian. Switching preserves the current form, mock orders, and request history. The browser remembers your choice. A link with `?lang=zh`, `?lang=en`, or `?lang=ru` overrides the saved language.
+The demo defaults to English. Use the language menu at the top to switch between Chinese, English, and Russian. Switching preserves the current form, mock orders, and request history. The browser remembers your choice. A link with `?lang=zh`, `?lang=en`, or `?lang=ru` overrides the saved language.
 
 1. In **Product preview**, send the default request. Two items at ¥45.00 each, ¥8.00 shipping, and a simulated ¥4.50 service fee bring the total to **¥102.50**.
 2. Select **Next**, check the variant, unit price, and shipping, then create the order. Send the same request again and check `idempotentHit`.

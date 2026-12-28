@@ -160,7 +160,7 @@ const demoI18n = (() => {
       const stored = localStorage.getItem(storageKey);
       if (locales.includes(stored)) return stored;
     } catch { /* Storage is optional. */ }
-    return 'zh';
+    return 'en';
   }
 
   function applyLocale(locale, sdk) {

@@ -22,9 +22,15 @@ for (const file of ['i18n.js', 'app.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../public', file), 'utf8'), sandbox);
 }
 const i18n = vm.runInContext('demoI18n', sandbox);
-assert.equal(i18n.initialLocale(), 'zh');
+assert.equal(i18n.initialLocale(), 'en');
+assert.equal(sandbox.factory().locale, 'en');
+sandbox.location.href = 'http://localhost/?lang=invalid';
+assert.equal(i18n.initialLocale(), 'en');
+sandbox.location.href = 'http://localhost/';
 i18n.applyLocale('ru', 'SDK');
 assert.equal(i18n.initialLocale(), 'ru');
+sandbox.location.href = 'http://localhost/?lang=zh';
+assert.equal(i18n.initialLocale(), 'zh');
 sandbox.location.href = 'http://localhost/?lang=en';
 assert.equal(i18n.initialLocale(), 'en');
 i18n.applyLocale('zh', 'SDK');
