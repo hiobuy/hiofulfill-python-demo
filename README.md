@@ -16,7 +16,9 @@ cd hiofulfill-python-demo
 python server.py
 ```
 
-打开 [http://127.0.0.1:8081](http://127.0.0.1:8081)。仅供本机开发，请勿将演示服务直接暴露到公网。
+打开 [http://127.0.0.1:8081/?lang=zh](http://127.0.0.1:8081/?lang=zh)。仅供本机开发，请勿将演示服务直接暴露到公网。
+
+顶部可切换中文、English 和 Русский，浏览器会记住选择。切换语言不会清空表单、模拟订单和请求记录。链接中的 `?lang=zh`、`?lang=en` 或 `?lang=ru` 优先于上次选择。
 
 1. 在「商品预览」发送默认样例，2 件 × ¥45.00 + ¥8.00 运费 + ¥4.50 模拟服务费 = ¥102.50。
 2. 点击「下一步」核对带入的规格、单价和运费，创建订单。再次发送相同请求，观察 `idempotentHit`。
@@ -86,6 +88,7 @@ except HioError as exc:
 python -m unittest discover -s tests
 # 可选，使用 Node.js 22+ 测试浏览器订单模拟逻辑
 node tests/mock.cjs
+node tests/i18n.cjs
 ```
 
 前端使用 Alpine.js 3.17.6 与 Tailwind CSS 4.3.5。依赖声明见 [THIRD_PARTY.txt](THIRD_PARTY.txt)。修改样式后可在本地安装 `tailwindcss@4.3.5` 和 `@tailwindcss/cli@4.3.5`，执行 `npx @tailwindcss/cli -i style.css -o public/app.css --minify`。

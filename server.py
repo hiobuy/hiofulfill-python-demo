@@ -5,6 +5,7 @@ import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from sdk import HioClient, HioError, receive, verify
 
@@ -17,6 +18,7 @@ else:
 STATIC = {
     '/': ('index.html', 'text/html; charset=utf-8'),
     '/requests.json': ('requests.json', 'application/json'),
+    '/i18n.js': ('i18n.js', 'text/javascript'),
     '/mock.js': ('mock.js', 'text/javascript'),
     '/app.js': ('app.js', 'text/javascript'),
     '/alpine.min.js': ('alpine.min.js', 'text/javascript'),
@@ -73,7 +75,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        resource = STATIC.get(self.path)
+        resource = STATIC.get(urlsplit(self.path).path)
         if not resource:
             return self.respond(404, {})
         name, mime = resource

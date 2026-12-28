@@ -6,6 +6,7 @@
   <title>HIOFULFILL · Python SDK Demo</title>
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="app.css">
+  <script defer src="i18n.js"></script>
   <script defer src="mock.js"></script>
   <script defer src="app.js"></script>
   <script defer src="alpine.min.js"></script>
@@ -16,33 +17,38 @@
     <div class="nav">
       <template x-for="group in groups">
         <div>
-          <h3 x-text="group"></h3>
+          <h3 x-text="tr(group)"></h3>
           <template x-for="id in Object.keys(routes).filter(k=>routes[k][0]===group)">
             <button @click="select(id)" :class="{active:id===current}" :disabled="busy">
               <svg viewBox="0 0 24 24"><path :d="routes[id][4]"/></svg>
-              <span x-text="routes[id][1]"></span>
+              <span x-text="tr(routes[id][1])"></span>
             </button>
           </template>
         </div>
       </template>
     </div>
-    <a class="docs" href="https://hub.hiobuy.com/portal/docs?lang=zh" target="_blank" rel="noreferrer">开放 API 文档　↗</a>
+    <a class="docs" :href="'https://hub.hiobuy.com/portal/docs?lang='+locale" target="_blank" rel="noreferrer" x-text="tr('docs')+' ↗'"></a>
   </aside>
   <main>
     <header class="flex items-center justify-between">
-      <div><strong>Python SDK</strong> <span class="muted">　/　接入演示</span></div>
-      <div class="flex items-center gap-4">
-        <span class="badge" :class="{red: live}" x-text="ready ? (live ? '●  真实环境' : '●  模拟环境') : '连接中'"></span>
-        <button @click="$refs.settings.showModal()">⚙ 配置</button>
+      <div><strong>Python SDK</strong> <span class="muted" x-text="' / '+tr('demoTitle')"></span></div>
+      <div class="controls flex items-center gap-4">
+        <span class="badge" :class="{red: live}" x-text="ready ? '● '+tr(live?'live':'mock') : tr('connecting')"></span>
+        <select x-model="locale" :aria-label="tr('language')">
+          <option value="zh" lang="zh-CN">中文</option>
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+        <button @click="$refs.settings.showModal()" x-text="'⚙ '+tr('settings')"></button>
       </div>
     </header>
     <section>
       <div class="flex items-center justify-between gap-2">
-        <div><h1 x-text="route[1]"></h1><p class="muted" x-text="route[5]"></p></div>
-        <button class="outlineBtn" @click="reset" :disabled="busy">↻ 重置演示</button>
+        <div><h1 x-text="tr(route[1])"></h1><p class="muted" x-text="tr(route[5])"></p></div>
+        <button class="outlineBtn" @click="reset" :disabled="busy" x-text="'↻ '+tr('reset')"></button>
       </div>
-      <div class="warning" x-show="live" x-cloak>正在使用真实接口。创建、支付和取消会影响实际订单或钱包余额。</div>
-      <div class="warning" x-show="error" x-text="error" role="alert"></div>
+      <div class="warning" x-show="live" x-cloak x-text="tr('liveWarning')"></div>
+      <div class="warning" x-show="error" x-text="errorText" role="alert"></div>
       <div class="columns">
         <article class="formCard">
           <div class="bar flex gap-3 items-center">
@@ -50,54 +56,54 @@
           </div>
           <div class="p-5 flex flex-col gap-4 grow">
             <div class="flex justify-between items-center">
-              <h2 x-text="current==='webhook'?'回调原文':'请求参数'"></h2>
-              <button class="link" x-show="current!=='webhook'" @click="switchEditor" x-text="editor?'表单模式':'编辑 JSON'"></button>
+              <h2 x-text="tr(current==='webhook'?'webhookBody':'parameters')"></h2>
+              <button class="link" x-show="current!=='webhook'" @click="switchEditor" x-text="tr(editor?'form':'editJson')"></button>
             </div>
             <template x-if="!editor && current!=='webhook'">
               <div class="grid gap-4">
                 <template x-for="f in fields" :key="current+f[1]">
-                  <label><span x-text="f[0]"></span> <small x-text="f[1]"></small>
+                  <label><span x-text="tr(f[0])"></span> <small x-text="f[1]"></small>
                     <input :type="f[2]?'number':'text'" :value="read(f[1])" @input="update(f,$event.target.value)" :placeholder="f[3]||''">
                   </label>
                 </template>
               </div>
             </template>
-            <textarea x-show="editor || current==='webhook'" x-model="draft" @input="parseDraft($event.target.value)" spellcheck="false" aria-label="请求原文"></textarea>
-            <label x-show="op==='create'">幂等键 <small>Idempotency-Key</small><input x-model="key"></label>
-            <label x-show="current==='webhook'">X-Hio-Signature<input x-model="signature" placeholder="模拟时留空可自动签名"></label>
-            <p class="hint" x-show="!live && current!=='webhook'">模拟钱包 <b x-text="money(state.balance)"></b>　·　仅在本页模拟，不会产生真实交易。</p>
+            <textarea x-show="editor || current==='webhook'" x-model="draft" @input="parseDraft($event.target.value)" spellcheck="false" :aria-label="tr('raw')"></textarea>
+            <label x-show="op==='create'"><span x-text="tr('key')"></span> <small>Idempotency-Key</small><input x-model="key"></label>
+            <label x-show="current==='webhook'">X-Hio-Signature<input x-model="signature" :placeholder="live?'':tr('autoSign')"></label>
+            <p class="hint" x-show="!live && current!=='webhook'"><span x-text="tr('wallet')"></span> <b x-text="money(state.balance)"></b> · <span x-text="tr('simulation')"></span></p>
             <div class="mt-auto flex flex-wrap gap-2">
-              <button class="primary grow" @click="send" :disabled="!ready || busy" x-text="busy?'正在请求…':current==='webhook'?'验证签名':live?'发送真实请求 →':'发送模拟请求 →'"></button>
-              <button class="outlineBtn" x-show="current==='webhook'" @click="inbox">本地收件箱</button>
-              <button class="outlineBtn" @click="restore" :disabled="busy">恢复示例</button>
+              <button class="primary grow" @click="send" :disabled="!ready || busy" x-text="busy?tr('sending'):current==='webhook'?tr('verify'):tr(live?'sendLive':'sendMock')+' →'"></button>
+              <button class="outlineBtn" x-show="current==='webhook'" @click="inbox" x-text="tr('inbox')"></button>
+              <button class="outlineBtn" @click="restore" :disabled="busy" x-text="tr('restore')"></button>
             </div>
           </div>
         </article>
         <article class="inspector">
           <div class="bar flex justify-between items-center">
             <div class="flex gap-4">
-              <template x-for="t in ['Python','请求','响应','签名']">
-                <button :class="{selected:t===tab}" @click="tab=t" x-text="t"></button>
+              <template x-for="t in ['Python','request','response','signature']">
+                <button :class="{selected:t===tab}" @click="tab=t" x-text="tr(t)"></button>
               </template>
             </div>
-            <button @click="copy" x-text="copied?'已复制':'⧉ 复制'"></button>
+            <button @click="copy" x-text="copied?tr('copied'):'⧉ '+tr('copy')"></button>
           </div>
           <pre x-text="output" tabindex="0"></pre>
           <div class="foot flex justify-between gap-2">
-            <span x-text="tab==='Python'?'使用本地 SDK · 调用真实接口':tab==='请求'?'当前请求参数':'上次发送结果'"></span>
-            <span x-text="last ? 'HTTP '+last.status+' · '+last.ms+' ms' : '尚未发送'"></span>
+            <span x-text="tr(tab==='Python'?'codeInfo':tab==='request'?'currentRequest':'lastResult')"></span>
+            <span x-text="last ? 'HTTP '+last.status+' · '+last.ms+' ms' : tr('notSent')"></span>
           </div>
         </article>
       </div>
       <article class="summary flex items-center justify-between flex-wrap gap-3" x-show="summary" x-cloak>
         <div><h2 x-text="summary"></h2><p class="muted" x-text="note"></p></div>
-        <button class="primary" x-show="next" @click="select(next)" x-text="next?'下一步 · '+routes[next][1]+' →':''"></button>
+        <button class="primary" x-show="next" @click="select(next)" x-text="next?tr('next')+' · '+tr(routes[next][1])+' →':''"></button>
       </article>
       <article class="logs">
-        <div class="bar flex items-center justify-between"><h2>请求记录 <small x-text="logs.length"></small></h2>
-          <button class="muted" @click="logs=[]">清空记录</button>
+        <div class="bar flex items-center justify-between"><h2><span x-text="tr('history')"></span> <small x-text="logs.length"></small></h2>
+          <button class="muted" @click="logs=[]" x-text="tr('clear')"></button>
         </div>
-        <p x-show="!logs.length" class="muted p-5">发送请求后，可在这里查看参数、响应和耗时。</p>
+        <p x-show="!logs.length" class="muted p-5" x-text="tr('emptyHistory')"></p>
         <template x-for="item in logs">
           <button class="entry" @click="inspect(item)" :disabled="busy">
             <span x-text="item.time"></span><code x-text="item.path"></code>
@@ -108,11 +114,11 @@
     </section>
   </main>
   <dialog x-ref="settings">
-    <h2>本地配置</h2>
-    <p>当前鉴权　<b x-text="auth.toUpperCase()"></b></p>
-    <p>复制 config_example.py 为 config_local.py，配置 APP_KEY 和 APP_SECRET。设置 LIVE = True 后重启服务。</p>
-    <p>网页仅供本机使用，密钥保留在服务端。刷新会清空模拟订单及日志，不影响真实订单。</p>
-    <button class="primary" @click="$refs.settings.close()">知道了</button>
+    <h2 x-text="tr('localConfig')"></h2>
+    <p><span x-text="tr('auth')"></span> <b x-text="auth.toUpperCase()"></b></p>
+    <p x-text="tr('configPython')"></p>
+    <p x-text="tr('private')"></p>
+    <button class="primary" @click="$refs.settings.close()" x-text="tr('close')"></button>
   </dialog>
 </body>
 </html>

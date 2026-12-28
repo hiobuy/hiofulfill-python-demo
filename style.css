@@ -71,3 +71,36 @@ section{margin:18px auto}
 h1{font-size:22px}
 .outlineBtn{padding:9px}
 }
+
+/* Language switcher and space for translated labels. */
+.controls select{cursor:pointer;padding:6px 9px;border:1px solid #dce0e9;border-radius:7px;background:#fff;color:#343a51;font:inherit}
+.controls select:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.nav svg{flex:none}
+.nav button{text-align:left}
+.formCard .outlineBtn,.summary button{white-space:normal}
+.inspector .bar{flex-wrap:wrap;gap:0 12px;padding-block:4px}
+.inspector .bar>div{flex-wrap:wrap;gap:0 12px}
+.inspector .bar button{min-height:40px}
+.inspector .selected{height:48px}
+.foot span:last-child{flex:none}
+@media(min-width:1051px){
+  html:lang(ru) aside{width:248px}
+  html:lang(ru) main{margin-left:248px}
+}
+@media(max-width:600px){
+  header{height:auto;flex-wrap:wrap;gap:8px;padding-block:10px}
+  .controls{gap:10px;font-size:13px;flex-wrap:wrap}
+  section>div:first-child{flex-wrap:wrap}
+  .bar{overflow-wrap:anywhere}
+  .inspector .bar{font-size:12px}
+  .inspector .bar>div{gap:0 9px}
+  .inspector .bar button{min-height:34px}
+  .inspector .selected{height:38px}
+  .foot{flex-wrap:wrap}
+  .entry{gap:5px;padding:12px}
+  .summary{overflow-wrap:anywhere}
+}
+@media(max-width:480px){
+  .controls{width:100%;justify-content:space-between}
+  .inspector .bar{padding-inline:12px}
+}
